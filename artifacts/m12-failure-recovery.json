@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "collection": "m12_failure_fixture_6f42487c1b2745a8b2d489d75964f9e7",
+  "journalCollection": "m12_failure_journal_6f42487c1b2745a8b2d489d75964f9e7",
+  "failure": {
+    "type": "injected transient write interruption",
+    "successfulWritesBeforeFailure": 1
+  },
+  "recovery": {
+    "appliedAtFailure": 1,
+    "pendingAtFailure": 1,
+    "remainingAfterResume": 0,
+    "replayChanged": 0
+  },
+  "rollback": {
+    "reverted": 2,
+    "unresolvedConflicts": 0,
+    "replayReverted": 0
+  },
+  "documents": {
+    "total": 3,
+    "nativeV2Preserved": true,
+    "differencesAfterRollback": 0
+  },
+  "hashes": {
+    "before": "1f9ed69d283d9e90ac5372fae2d3fcdc14b022475bc72da615dcfdea553b0550",
+    "afterRollback": "1f9ed69d283d9e90ac5372fae2d3fcdc14b022475bc72da615dcfdea553b0550"
+  },
+  "safety": {
+    "sourceEventsCountUnchanged": true,
+    "onlyOwnedFixtureCollectionsAreDropped": true,
+    "reportStoresSensitiveData": false
+  },
+  "scope": "Synthetic isolated fixture; no application events changed."
+}

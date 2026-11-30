@@ -49,7 +49,11 @@ try {
     "evidence/m08-pagination-performance.json",
     "src/mongo-accounts.mjs", "src/m09-report.mjs", "src/m09-remediation.mjs", "scripts/m09-demo.mjs",
     "tests/m09-permisos-mongo.test.mjs", "tests/m09-integration.test.mjs", "mongo/m09-permission-remediation.js",
-    "docs/ADR-009-seguridad-nosql-auditoria.md", "evidence/m09-nosql-security-audit.json"
+    "docs/ADR-009-seguridad-nosql-auditoria.md", "evidence/m09-nosql-security-audit.json",
+    "src/m12-load.mjs", "scripts/benchmark-load.mjs", "scripts/m12-failure-demo.mjs",
+    "src/m12-failure-recovery.mjs", "tests/m12-load.test.mjs", "tests/m12-failure-recovery.test.mjs",
+    "docs/M12-carga-rendimiento.md", "docs/M12-fallo-recuperacion-runbook.md",
+    "docs/M12-ensayo-operativo.md", "scripts/m12-report.mjs", "evidence/m12-load-performance.json"
   ];
   for (const file of required) assert.ok(fs.existsSync(path.join(rootDir, file)), `Falta ${file}`);
   const evidence = JSON.parse(fs.readFileSync(path.join(rootDir, "evidence/m03-roles-secrets.json"), "utf8"));
@@ -93,6 +97,13 @@ try {
   assert.ok(m09.filter((item) => item.name.includes("[boundary]")).length >= 2);
   assert.ok(m09.some((item) => item.name.includes("[declared failure]")));
   assert.ok(m09.some((item) => item.name.includes("[remediation]")));
+  const m12Files = ["tests/m12-load.test.mjs", "tests/m12-failure-recovery.test.mjs"];
+  for (const file of m12Files) assert.ok(tests.cases.some((item) => item.file === file), `Suite M12 sin ejecutar: ${file}`);
+  const m12 = tests.cases.filter((item) => m12Files.includes(item.file));
+  assert.ok(m12.some((item) => item.name.includes("[M12][normal]")));
+  assert.ok(m12.filter((item) => item.name.includes("[M12][boundary]")).length >= 2);
+  assert.ok(m12.some((item) => item.name.includes("[M12][declared failure]")));
+  assert.ok(m12.some((item) => item.name.includes("[M12][controlled failure]")));
   stage = "m09-security";
   const securityAudit = await collectM09();
   write("artifacts/m09-security.json", securityAudit);
@@ -185,6 +196,11 @@ try {
     return { engine: "PostgreSQL", counts, migrations, owners };
   }, "migrator");
 
+  stage = "m12-operational-drill";
+  run("scripts/benchmark-load.mjs");
+  run("scripts/m12-failure-demo.mjs");
+  run("scripts/m12-report.mjs");
+
   const base = {
     status: "passed", generatedAt: new Date().toISOString(),
     git: { commitSha: git("rev-parse", "HEAD"), workingTreeStatus: git("status", "--short") },
@@ -267,4 +283,8 @@ try {
   for (const file of ["artifacts/m09-verify.json", "artifacts/m09-security.json", "evidence/m09-nosql-security-audit-local.json"]) {
     write(file, { assignmentId: "m09-nosql-security-audit", status: "failed", generatedAt: failure.generatedAt, stage, error: "Verificacion incompleta; revisar log sanitizado. No reutilizar evidencia anterior." });
   }
+  const m12Failure = { assignmentId: "m12-operational-drill", milestone: "M12", status: "failed", generatedAt: failure.generatedAt, failedStage: stage, error: "Verificacion incompleta; no reutilizar resultados M12 anteriores." };
+  write("artifacts/m12-operational-drill.json", m12Failure);
+  write("evidence/m12-operational-drill.json", m12Failure);
+  write("evidence/m12-operational-drill-local.json", m12Failure);
 }

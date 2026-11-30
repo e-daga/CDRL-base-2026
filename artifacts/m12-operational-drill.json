@@ -1,0 +1,130 @@
+{
+  "assignmentId": "m12-operational-drill",
+  "milestone": "M12",
+  "status": "completed",
+  "generatedAt": "2026-11-30T04:55:06.730Z",
+  "repository": "https://github.com/e-daga/CDRL-base-2026",
+  "verification": {
+    "commands": [
+      "make setup",
+      "make verify",
+      "make run"
+    ],
+    "tests": {
+      "total": 220,
+      "passed": 220,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "m12Cases": {
+      "total": 17,
+      "normal": 8,
+      "boundaries": 4,
+      "declaredFailures": 4,
+      "controlledFailures": 1
+    }
+  },
+  "performance": {
+    "sampleSize": 3600,
+    "environment": {
+      "node": "v25.6.1",
+      "mongodbDriver": "7.7.0",
+      "mongodbServer": "7.0.43",
+      "platform": "win32 10.0.26100",
+      "architecture": "x64",
+      "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+      "logicalCpuCount": 8,
+      "totalMemoryBytes": 16985128960,
+      "freeMemoryBytesAtStart": 2095116288,
+      "processMemoryBytesAtStart": 68194304,
+      "processMemoryBytesAtEnd": 294256640,
+      "mongoConnectionPoolMaxSize": 8,
+      "mongoHostIsLoopback": true,
+      "clientAndServerShareHost": "No verificado; con Docker local comparten maquina y recursos.",
+      "mongoServerMemoryStats": "No consultado: la cuenta de servicio no tiene privilegio serverStatus."
+    },
+    "baseline": {
+      "operations": 600,
+      "concurrency": 1,
+      "p50Ms": 11.0613,
+      "p95Ms": 20.42468,
+      "errorRate": 0,
+      "throughputOpsPerSecond": 83.35813
+    },
+    "load": {
+      "operations": 3000,
+      "concurrency": 8,
+      "p50Ms": 38.581,
+      "p95Ms": 98.17728,
+      "errorRate": 0,
+      "throughputOpsPerSecond": 161.9106
+    },
+    "changeFromBaseline": {
+      "p50ChangePercent": 248.79264,
+      "p95ChangePercent": 380.67965,
+      "errorRateDeltaPoints": 0,
+      "throughputRatio": 1.94235
+    }
+  },
+  "failureRecovery": {
+    "injectedFailure": {
+      "type": "injected transient write interruption",
+      "successfulWritesBeforeFailure": 1
+    },
+    "recovery": {
+      "appliedAtFailure": 1,
+      "pendingAtFailure": 1,
+      "remainingAfterResume": 0,
+      "replayChanged": 0
+    },
+    "rollback": {
+      "reverted": 2,
+      "unresolvedConflicts": 0,
+      "replayReverted": 0
+    },
+    "documents": {
+      "total": 3,
+      "nativeV2Preserved": true,
+      "differencesAfterRollback": 0
+    },
+    "safety": {
+      "sourceEventsCountUnchanged": true,
+      "onlyOwnedFixtureCollectionsAreDropped": true,
+      "reportStoresSensitiveData": false
+    },
+    "scope": "Synthetic isolated fixture; no application events changed."
+  },
+  "requirements": [
+    {
+      "requirement": "Ensayo de carga y p50/p95",
+      "proof": [
+        "tests/m12-load.test.mjs",
+        "artifacts/m12-load-benchmark.json",
+        "evidence/m12-load-performance-local.json"
+      ]
+    },
+    {
+      "requirement": "Fallo, recuperación y rollback",
+      "proof": [
+        "tests/m12-failure-recovery.test.mjs",
+        "artifacts/m12-failure-recovery.json",
+        "docs/M12-fallo-recuperacion-runbook.md"
+      ]
+    },
+    {
+      "requirement": "Arranque y verificación reproducibles",
+      "proof": [
+        "Makefile",
+        "scripts/verify.mjs",
+        "artifacts/m09-tests.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "El benchmark usa fixtures sintéticos y MongoDB local; no representa carga de producción.",
+    "Cliente y servidor comparten recursos de la máquina; la latencia incluye espera del pool.",
+    "La fase concurrente aumenta throughput y también latencia p95 frente a la línea base secuencial.",
+    "Los resultados describen esta muestra y este entorno, sin extrapolar capacidad general."
+  ]
+}

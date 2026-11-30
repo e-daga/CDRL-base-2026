@@ -1,0 +1,8 @@
+M12 — resumen de salida de verificación
+Comando ejecutado en Windows: npm run verify (scripts/verify.mjs; equivalente al objetivo verify del Makefile; GNU make no está instalado en este equipo).
+Resultado: 220/220 pruebas aprobadas; 0 fallidas; 0 omitidas; 0 pendientes.
+Casos M12: 17 en total; 8 normales; 4 límites; 4 fallos declarados; 1 fallo controlado.
+Carga: p95 base 20.42468 ms; p95 concurrente 98.17728 ms; errores 0.00%.
+Recuperación: passed; pendientes tras reanudar 0; conflictos de rollback 0; diferencias 0.
+Escaneo de secretos: 0 hallazgos (registrado por la verificación completa).
+Resultado de scripts/verify.mjs: exit code 0.

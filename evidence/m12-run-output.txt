@@ -1,0 +1,596 @@
+
+> cdrl-base-2026@1.0.0 run
+> node scripts/run.mjs
+
+Resumen CDRL M03 (conexion de solo lectura)
+{
+  "counts": {
+    "devices": 2,
+    "telemetry_events": 3,
+    "device_status": 2,
+    "telemetry_alerts": 1
+  },
+  "events": [
+    {
+      "device_id": "dev_lab_alpha",
+      "event_type": "temperature_c",
+      "observed_at": "2026-09-01T10:15:00.000Z",
+      "metric_value": "22.4500",
+      "unit": "celsius",
+      "severity": "info"
+    },
+    {
+      "device_id": "dev_lab_alpha",
+      "event_type": "battery_pct",
+      "observed_at": "2026-09-01T10:16:00.000Z",
+      "metric_value": "87.0000",
+      "unit": "percent",
+      "severity": "info"
+    },
+    {
+      "device_id": "dev_lab_beta",
+      "event_type": "humidity_pct",
+      "observed_at": "2026-09-01T10:17:00.000Z",
+      "metric_value": "46.2500",
+      "unit": "percent",
+      "severity": "info"
+    }
+  ]
+}
+M04: decision arquitectonica condicional; no es un benchmark de motores.
+{
+  "ranking": [
+    {
+      "puesto": 1,
+      "tipo": "document",
+      "nombre": "MongoDB",
+      "resultadoSobre100": 83
+    },
+    {
+      "puesto": 2,
+      "tipo": "column",
+      "nombre": "Cassandra",
+      "resultadoSobre100": 80
+    },
+    {
+      "puesto": 3,
+      "tipo": "object",
+      "nombre": "S3",
+      "resultadoSobre100": 72
+    },
+    {
+      "puesto": 4,
+      "tipo": "graph",
+      "nombre": "Neo4j",
+      "resultadoSobre100": 51
+    }
+  ],
+  "workload": {
+    "eventsPerSecond": 10,
+    "eventsPerDay": 864000,
+    "eventsPerMonth": 25920000,
+    "retainedEvents": 77760000,
+    "logicalGBPerDay": 0.864,
+    "logicalGBRetained": 77.76,
+    "applicationQueriesPerMonth": 2592000,
+    "physicalStorageMeasured": false
+  },
+  "decision": {
+    "status": "conditional",
+    "selected": {
+      "puesto": 1,
+      "tipo": "document",
+      "nombre": "MongoDB",
+      "resultadoSobre100": 83
+    },
+    "winners": [
+      {
+        "puesto": 1,
+        "tipo": "document",
+        "nombre": "MongoDB",
+        "resultadoSobre100": 83
+      }
+    ]
+  },
+  "sensitivity": {
+    "scenario": "Transferir peso de consultas a escala, conservando las puntuaciones.",
+    "transferredWeight": 10,
+    "ranking": [
+      {
+        "puesto": 1,
+        "tipo": "column",
+        "nombre": "Cassandra",
+        "resultadoSobre100": 82
+      },
+      {
+        "puesto": 2,
+        "tipo": "document",
+        "nombre": "MongoDB",
+        "resultadoSobre100": 81
+      },
+      {
+        "puesto": 3,
+        "tipo": "object",
+        "nombre": "S3",
+        "resultadoSobre100": 80
+      },
+      {
+        "puesto": 4,
+        "tipo": "graph",
+        "nombre": "Neo4j",
+        "resultadoSobre100": 51
+      }
+    ],
+    "winnerChanges": true
+  }
+}
+M05: consultas reales MongoDB con cuenta reader de solo lectura, fixtures sinteticos.
+{
+  "events": [
+    {
+      "_id": "6ac3223fc70b692e5cf91f33",
+      "event_id": "a1b2c3d4-0006-4000-8000-000000000006",
+      "device_id": "dev_sensor_01",
+      "event_type": "battery_pct",
+      "observed_at": "2026-09-22T12:00:00.000Z",
+      "ingested_at": "2026-09-22T12:00:02.000Z",
+      "metric_value": 100,
+      "unit": "%",
+      "severity": "info",
+      "source": "synthetic-seed",
+      "payload": {},
+      "schema_version": 1,
+      "firmware_version": null,
+      "firmware_status": "unknown"
+    },
+    {
+      "_id": "6ac3223ec70b692e5cf91f2b",
+      "event_id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "device_id": "dev_sensor_01",
+      "event_type": "temperature_c",
+      "observed_at": "2026-09-20T11:00:00.000Z",
+      "ingested_at": "2026-09-20T11:00:02.000Z",
+      "metric_value": 41,
+      "unit": "C",
+      "severity": "critical",
+      "source": "synthetic-seed",
+      "payload": {
+        "threshold": 40
+      },
+      "schema_version": 1,
+      "firmware_version": null,
+      "firmware_status": "unknown"
+    },
+    {
+      "_id": "6ac3223ec70b692e5cf91f29",
+      "event_id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "device_id": "dev_sensor_01",
+      "event_type": "temperature_c",
+      "observed_at": "2026-09-20T10:00:00.000Z",
+      "ingested_at": "2026-09-20T10:00:02.000Z",
+      "metric_value": 22.5,
+      "unit": "C",
+      "severity": "info",
+      "source": "synthetic-seed",
+      "payload": {},
+      "schema_version": 1,
+      "firmware_version": null,
+      "firmware_status": "unknown"
+    }
+  ],
+  "openAlerts": [
+    {
+      "_id": "6ac3223fc70b692e5cf91f3a",
+      "alert_id": "b1b2c3d4-0003-4000-8000-000000000003",
+      "event_id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "device_id": "dev_sensor_03",
+      "alert_type": "connectivity",
+      "status": "open",
+      "severity": "warning",
+      "opened_at": "2026-09-22T07:16:00.000Z",
+      "acknowledged_at": null,
+      "resolved_at": null
+    },
+    {
+      "_id": "6ac3223fc70b692e5cf91f36",
+      "alert_id": "b1b2c3d4-0001-4000-8000-000000000001",
+      "event_id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "device_id": "dev_sensor_01",
+      "alert_type": "threshold",
+      "status": "open",
+      "severity": "critical",
+      "opened_at": "2026-09-20T11:00:05.000Z",
+      "acknowledged_at": null,
+      "resolved_at": null
+    }
+  ]
+}
+M06: coexistencia, auditoria y recuperacion aislada realmente ejecutadas.
+{
+  "evolution": {
+    "v1": 8,
+    "v2": 3
+  },
+  "audit": {
+    "operation_id": "10154b20-2a83-4803-bddc-9bfead4295f1",
+    "alert_id": "f1b77d14-23c1-4c2c-b991-9d06576848c1",
+    "resource": {
+      "type": "alert",
+      "id": "f1b77d14-23c1-4c2c-b991-9d06576848c1"
+    },
+    "action": "alert.acknowledged",
+    "occurred_at": "2026-11-30T04:50:40.055Z",
+    "actor": "synthetic:m06-demo",
+    "result": "success",
+    "result_code": "alert_acknowledged",
+    "changes": {
+      "status": {
+        "from": "open",
+        "to": "acknowledged"
+      },
+      "acknowledged_at": "2026-11-30T04:50:40.055Z"
+    },
+    "audit_status": "completed"
+  },
+  "recovery": {
+    "status": "passed",
+    "failure": "controlled deletion of one isolated synthetic document",
+    "collection": "m06_recovery_fixture",
+    "expected": 1,
+    "missingAfterFailure": 0,
+    "recovered": 1,
+    "lostDocuments": 0,
+    "differences": 0,
+    "recoveryMs": 111.74800000000005,
+    "originalSha256": "051a19bd028489baa1962d488a2bed4398e96589e8549a34a75831c7c3e15bcf",
+    "recoveredSha256": "051a19bd028489baa1962d488a2bed4398e96589e8549a34a75831c7c3e15bcf",
+    "repeatedRestore": {
+      "restored": 0,
+      "alreadyPresent": true
+    },
+    "scope": "Includes deletion, absence check, restore and read-back; not full database RTO/RPO."
+  }
+}
+M07: migracion real repetible, consumidor compatible y rollback exacto en fixture aislado.
+{
+  "status": "passed",
+  "scope": "Six synthetic documents in per-run isolated collections; not application events.",
+  "phases": [
+    {
+      "phase": "before",
+      "documents": 6,
+      "consumerSha256": "b5a4be77c14db33b68a5838940f924ba509da69e5e44ffff8e5a7232801985c0",
+      "legacyCompatible": true,
+      "v1": 4,
+      "v2": 2
+    },
+    {
+      "phase": "during",
+      "documents": 6,
+      "consumerSha256": "b5a4be77c14db33b68a5838940f924ba509da69e5e44ffff8e5a7232801985c0",
+      "legacyCompatible": true,
+      "v1": 2,
+      "v2": 4
+    },
+    {
+      "phase": "after",
+      "documents": 6,
+      "consumerSha256": "b5a4be77c14db33b68a5838940f924ba509da69e5e44ffff8e5a7232801985c0",
+      "legacyCompatible": true,
+      "v1": 0,
+      "v2": 6
+    },
+    {
+      "phase": "rollback",
+      "documents": 6,
+      "consumerSha256": "b5a4be77c14db33b68a5838940f924ba509da69e5e44ffff8e5a7232801985c0",
+      "legacyCompatible": true,
+      "v1": 4,
+      "v2": 2
+    }
+  ],
+  "inspection": {
+    "collection": "m07_delivery_9f04bfba2e764238bd44499536329f20",
+    "scope_sha256": "7f75fdf28e67dbabfa4487d36732a7a36edcbc067954491cc8c82036bd495887",
+    "pending": 4,
+    "batch_size": 2,
+    "batches": 2
+  },
+  "partial": {
+    "migration_id": "b17c9bc8-fde5-4086-ba0f-ff8170de41f1",
+    "collection": "m07_delivery_9f04bfba2e764238bd44499536329f20",
+    "scope_sha256": "7f75fdf28e67dbabfa4487d36732a7a36edcbc067954491cc8c82036bd495887",
+    "changed": 2,
+    "conflicts": 0,
+    "remaining": 2,
+    "batches": 1,
+    "batch_size": 2
+  },
+  "resumed": {
+    "migration_id": "b17c9bc8-fde5-4086-ba0f-ff8170de41f1",
+    "collection": "m07_delivery_9f04bfba2e764238bd44499536329f20",
+    "scope_sha256": "7f75fdf28e67dbabfa4487d36732a7a36edcbc067954491cc8c82036bd495887",
+    "changed": 2,
+    "conflicts": 0,
+    "remaining": 0,
+    "batches": 1,
+    "batch_size": 2
+  },
+  "repeated": {
+    "migration_id": "b17c9bc8-fde5-4086-ba0f-ff8170de41f1",
+    "collection": "m07_delivery_9f04bfba2e764238bd44499536329f20",
+    "scope_sha256": "7f75fdf28e67dbabfa4487d36732a7a36edcbc067954491cc8c82036bd495887",
+    "changed": 0,
+    "conflicts": 0,
+    "remaining": 0,
+    "batches": 0,
+    "batch_size": 2
+  },
+  "rolledBack": {
+    "migration_id": "b17c9bc8-fde5-4086-ba0f-ff8170de41f1",
+    "collection": "m07_delivery_9f04bfba2e764238bd44499536329f20",
+    "reverted": 4,
+    "conflicts": 0,
+    "unresolved_conflicts": 0,
+    "batches": 2,
+    "batch_size": 2
+  },
+  "rollbackRepeated": {
+    "migration_id": "b17c9bc8-fde5-4086-ba0f-ff8170de41f1",
+    "collection": "m07_delivery_9f04bfba2e764238bd44499536329f20",
+    "reverted": 0,
+    "conflicts": 0,
+    "unresolved_conflicts": 0,
+    "batches": 0,
+    "batch_size": 2
+  },
+  "beforeSha256": "cd769cc310d49d5237d6370b80d82ef5da15cd9382f73c7e6db6974591845ac5",
+  "restoredSha256": "cd769cc310d49d5237d6370b80d82ef5da15cd9382f73c7e6db6974591845ac5",
+  "originalDocuments": 6,
+  "nativeV2Unchanged": 2,
+  "differencesAfterRollback": 0,
+  "elapsedMs": 1225.2437999999997,
+  "limitations": [
+    "No cross-document transaction",
+    "Legacy consumers must request shape=legacy",
+    "Timings are fixture measurements, not production latency"
+  ],
+  "fixtureCleanup": "Owned temporary collections removed before the report returns."
+}
+Benchmark M08 generado: artifacts\m08-benchmark.json
+pagina 0 (offset 0): p50 -93.36% / p95 -80.34% (optimizado vs baseline)
+pagina 100 (offset 5000): p50 -91.59% / p95 -61.16% (optimizado vs baseline)
+pagina 400 (offset 20000): p50 -94.51% / p95 -64.27% (optimizado vs baseline)
+M09: cuatro cuentas, seis rechazos Unauthorized, tres registros auditados y remediacion real.
+{
+  "status": "passed",
+  "accounts": [
+    {
+      "account": "ingest",
+      "role": "cdrl_events_ingest",
+      "privileges": [
+        {
+          "resource": {
+            "db": "cdrl",
+            "collection": "events"
+          },
+          "actions": [
+            "find",
+            "insert",
+            "update"
+          ]
+        }
+      ]
+    },
+    {
+      "account": "reader",
+      "role": "cdrl_events_alerts_reader",
+      "privileges": [
+        {
+          "resource": {
+            "db": "cdrl",
+            "collection": "alerts"
+          },
+          "actions": [
+            "find"
+          ]
+        },
+        {
+          "resource": {
+            "db": "cdrl",
+            "collection": "events"
+          },
+          "actions": [
+            "find"
+          ]
+        }
+      ]
+    },
+    {
+      "account": "operator",
+      "role": "cdrl_alert_operator",
+      "privileges": [
+        {
+          "resource": {
+            "db": "cdrl",
+            "collection": "alerts"
+          },
+          "actions": [
+            "find",
+            "insert",
+            "update"
+          ]
+        },
+        {
+          "resource": {
+            "db": "cdrl",
+            "collection": "alert_audit"
+          },
+          "actions": [
+            "find",
+            "insert",
+            "update"
+          ]
+        },
+        {
+          "resource": {
+            "db": "cdrl",
+            "collection": ""
+          },
+          "actions": [
+            "listCollections"
+          ]
+        }
+      ]
+    },
+    {
+      "account": "auditor",
+      "role": "cdrl_audit_reader",
+      "privileges": [
+        {
+          "resource": {
+            "db": "cdrl",
+            "collection": "alert_audit"
+          },
+          "actions": [
+            "find"
+          ]
+        }
+      ]
+    }
+  ],
+  "fixtureObservedAt": "2026-11-02T08:00:00.000Z",
+  "allowed": {
+    "ingest": true,
+    "reader": true,
+    "operator": true,
+    "auditor": true
+  },
+  "deniedOperations": [
+    {
+      "actor": "synthetic:reader",
+      "action": "events.insert",
+      "resource": "events",
+      "result": "denied",
+      "serverCode": 13,
+      "occurred_at": "2026-11-30T04:51:41.683Z"
+    },
+    {
+      "actor": "synthetic:reader",
+      "action": "events.update",
+      "resource": "events",
+      "result": "denied",
+      "serverCode": 13,
+      "occurred_at": "2026-11-30T04:51:41.735Z"
+    },
+    {
+      "actor": "synthetic:ingest",
+      "action": "alerts.read",
+      "resource": "alerts",
+      "result": "denied",
+      "serverCode": 13,
+      "occurred_at": "2026-11-30T04:51:41.804Z"
+    },
+    {
+      "actor": "synthetic:auditor",
+      "action": "events.read",
+      "resource": "events",
+      "result": "denied",
+      "serverCode": 13,
+      "occurred_at": "2026-11-30T04:51:41.854Z"
+    },
+    {
+      "actor": "synthetic:reader",
+      "action": "audit.update",
+      "resource": "alert_audit",
+      "result": "denied",
+      "serverCode": 13,
+      "occurred_at": "2026-11-30T04:51:41.902Z"
+    },
+    {
+      "actor": "synthetic:operator",
+      "action": "audit.delete",
+      "resource": "alert_audit",
+      "result": "denied",
+      "serverCode": 13,
+      "occurred_at": "2026-11-30T04:51:41.951Z"
+    }
+  ],
+  "dataUnchangedAfterDenials": true,
+  "audit": {
+    "records": [
+      {
+        "operation_id": "1639a41b-feb9-46fa-b0b0-f52b58210c04",
+        "alert_id": "942027f4-764f-4117-ae93-a5eca9538550",
+        "resource": {
+          "type": "alert",
+          "id": "942027f4-764f-4117-ae93-a5eca9538550"
+        },
+        "action": "alert.acknowledged",
+        "occurred_at": "2026-11-30T04:51:41.160Z",
+        "actor": "synthetic:m09-operator",
+        "result": "success",
+        "result_code": "alert_acknowledged",
+        "changes": {
+          "status": {
+            "from": "open",
+            "to": "acknowledged"
+          },
+          "acknowledged_at": "2026-11-30T04:51:41.160Z"
+        },
+        "audit_status": "completed"
+      },
+      {
+        "operation_id": "da415f59-d21a-4330-9041-abaef93e535a",
+        "alert_id": "401d0e85-56c8-47e3-896d-f75d5f320ff6",
+        "resource": {
+          "type": "alert",
+          "id": "401d0e85-56c8-47e3-896d-f75d5f320ff6"
+        },
+        "action": "alert.acknowledged",
+        "occurred_at": "2026-11-30T04:51:41.409Z",
+        "actor": "synthetic:m09-operator",
+        "result": "denied",
+        "result_code": "alert_not_found",
+        "audit_status": "completed"
+      },
+      {
+        "operation_id": "e024e76f-67b5-4b26-8473-816bd9bc969f",
+        "alert_id": "942027f4-764f-4117-ae93-a5eca9538550",
+        "resource": {
+          "type": "alert",
+          "id": "942027f4-764f-4117-ae93-a5eca9538550"
+        },
+        "action": "alert.acknowledged",
+        "occurred_at": "2026-11-30T04:51:41.525Z",
+        "actor": "synthetic:m09-operator",
+        "result": "denied",
+        "result_code": "alert_state_conflict",
+        "current_status": "acknowledged",
+        "audit_status": "completed"
+      }
+    ],
+    "replayedWithoutDuplicate": true,
+    "scope": "alert acknowledgment flow; denials here are not_found/state_conflict, not database authorization failures",
+    "authorizationProbes": "The separate deniedOperations evidence records real server responses; it is not a general database audit log."
+  },
+  "remediation": {
+    "status": "passed",
+    "collection": "m09_test_c017de00cad5440f93e7502f2f732961",
+    "scope": "temporary role, account and synthetic collection only",
+    "before": {
+      "deleted": 1,
+      "removeAllowed": true
+    },
+    "after": {
+      "deleteDeniedCode": 13,
+      "insertAllowed": true,
+      "findAllowed": true,
+      "retained": 1
+    },
+    "reconnectAfterRevocation": true,
+    "cleanupCompleted": true
+  },
+  "fixtureCleanupVerified": true,
+  "generatedAt": "2026-11-30T04:52:01.891Z"
+}

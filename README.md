@@ -259,6 +259,10 @@ Un escaneo sin hallazgos no garantiza la ausencia de todo secreto posible.
 - [ADR M01](docs/ADR-001-contrato-telemetria-postgresql.md).
 - [ADR M02](docs/ADR-002-modelo-relacional-operativo.md).
 
+### M12: ensayo operativo
+
+La verificacion reproduce los casos M12 de carga y fallo/recuperacion junto con las pruebas existentes. Ejecuta `make setup && make verify && make run`; `make verify` genera el benchmark, ejecuta el fallo controlado y actualiza el informe y la evidencia integrada. Consulta [informe M12](docs/M12-ensayo-operativo.md), [runbook de fallo y rollback](docs/M12-fallo-recuperacion-runbook.md), `artifacts/m12-operational-drill.json` y `evidence/m12-operational-drill.json`. El ensayo requiere Docker Compose activo y usa solo fixtures sintéticos.
+
 La entrega historica M03 usa URL del repositorio, tag week-03-final, SHA exacto, salida de make verify
 y evidencia generada. git rev-parse week-03-final^{commit} devuelve el SHA.
 No usar force push ni borrar/recrear los tags finales.

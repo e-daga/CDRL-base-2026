@@ -1,0 +1,37 @@
+{
+  "assignmentId": "m12-operational-drill",
+  "milestone": "M12",
+  "status": "completed",
+  "generatedAt": "2026-11-30T04:55:06.730Z",
+  "artifact": "artifacts/m12-operational-drill.json",
+  "report": "docs/M12-ensayo-operativo.md",
+  "verification": {
+    "commands": [
+      "make setup",
+      "make verify",
+      "make run"
+    ],
+    "tests": {
+      "total": 220,
+      "passed": 220,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "m12Cases": {
+      "total": 17,
+      "normal": 8,
+      "boundaries": 4,
+      "declaredFailures": 4,
+      "controlledFailures": 1
+    }
+  },
+  "metrics": {
+    "baselineP95Ms": 20.42468,
+    "loadP95Ms": 98.17728,
+    "loadErrorRate": 0,
+    "recoveryStatus": "passed",
+    "rollbackConflicts": 0,
+    "rollbackDifferences": 0
+  }
+}
