@@ -1,0 +1,20 @@
+{
+  "assignmentId": "m12-load-performance",
+  "milestone": "M12",
+  "scope": "load-and-performance-only",
+  "repository": "https://github.com/e-daga/CDRL-base-2026",
+  "status": "implemented",
+  "commands": ["npm run bench:m12", "node --test tests/m12-load.test.mjs"],
+  "results": {
+    "machineReadableArtifact": "artifacts/m12-load-benchmark.json",
+    "runtimeEvidence": "evidence/m12-load-performance-local.json",
+    "report": "docs/M12-carga-rendimiento.md"
+  },
+  "metrics": ["sampleSize", "environment", "configuration", "p50Ms", "p95Ms", "errorRate", "baseline"],
+  "cases": {
+    "normal": "Mezcla de lecturas paginadas, lecturas puntuales y escrituras sinteticas; linea base secuencial y fase concurrente",
+    "boundaries": ["Todas las operaciones fallan", "Sin muestras", "Una sola muestra", "Limites de concurrencia y tamano de muestra"],
+    "declaredFailure": "Cuenta root/admin, reporte manipulado, claves o cadenas de conexion en el reporte y autenticacion invalida rechazados"
+  },
+  "limitations": ["Benchmark sintetico y local", "Cliente y servidor comparten maquina", "Cuenta de mantenimiento cdrl_app (no administradora)", "Sin umbrales de tiempo como criterio de aprobacion", "Solo MongoDB"]
+}
