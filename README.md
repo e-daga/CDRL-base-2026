@@ -4,6 +4,12 @@
 
 [Ejecucion, backoff, timeout y metricas](docs/M11-ejecucion.md).
 
+## Actividad M12: fallo, recuperacion y rollback
+
+[Runbook y escenario controlado](docs/M12-fallo-recuperacion-runbook.md).
+La demo y su prueba usan colecciones sinteticas aisladas; no modifican scripts
+generales de entrega.
+
 ## Actividad Semana 11-0: HTTP
 
 API local de consulta: `npm run serve:http`. Pruebas: `npm run test:http`.
